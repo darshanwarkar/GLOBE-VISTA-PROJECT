@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBE VISTA - Your Ultimate Travel Itinerary Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logovista.jpg" alt="Globe Vista Logo" class="logo">
+                <div class="logo-text">
+                    <h1>GLOBE VISTA</h1>
+                    <p>Explore Beyond Horizons</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#itinerary">Plan Trip</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="login.html" class="login-nav-btn">Login</a></li>
+                <li id="user-status" style="display: none;"><a href="#" class="user-nav-btn">Welcome, <span id="user-name">User</span></a></li>
+                <li id="logout-btn" style="display: none;"><a href="#" onclick="logoutUser()" class="logout-nav-btn">Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+            <p>Create personalized itineraries for your dream destinations</p>
+            <button class="cta-button" onclick="scrollToSection('itinerary')">Start Planning</button>
+        </div>
+        <div class="hero-slider">
+            <div class="slide active">
+                <img src="heropage.jpeg" alt="Travel destination 1">
+                <div class="slide-overlay">
+                    <h2>Explore Paradise Beaches</h2>
+                    <p>Discover crystal clear waters and pristine sands</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="IMAGE 1.jpg" alt="Mountain adventure">
+                <div class="slide-overlay">
+                    <h2>Mountain Adventures</h2>
+                    <p>Conquer peaks and witness breathtaking views</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="IMAGE2.jpg" alt="City exploration">
+                <div class="slide-overlay">
+                    <h2>Urban Exploration</h2>
+                    <p>Experience vibrant cultures and city life</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="IMAGE3.jpg" alt="Cultural journey">
+                <div class="slide-overlay">
+                    <h2>Cultural Journeys</h2>
+                    <p>Immerse yourself in rich traditions and history</p>
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2>Popular Destinations</h2>
+            <div class="destination-grid">
+                <div class="destination-card" data-destination="paris">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" alt="Paris">
+                    <div class="destination-info">
+                        <h3>Paris, France</h3>
+                        <p>City of lights, love, and culture</p>
+                        <button onclick="selectDestination('paris')">Plan Trip</button>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="tokyo">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400" alt="Tokyo">
+                    <div class="destination-info">
+                        <h3>Tokyo, Japan</h3>
+                        <p>Modern metropolis with ancient traditions</p>
+                        <button onclick="selectDestination('tokyo')">Plan Trip</button>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="bali">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400" alt="Bali">
+                    <div class="destination-info">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Tropical paradise with stunning beaches</p>
+                        <button onclick="selectDestination('bali')">Plan Trip</button>
+                    </div>
+                </div>
+                <div class="destination-card" data-destination="newyork">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400" alt="New York">
+                    <div class="destination-info">
+                        <h3>New York, USA</h3>
+                        <p>The city that never sleeps</p>
+                        <button onclick="selectDestination('newyork')">Plan Trip</button>
+                    </div>
+                </div>
+                
+                <!-- Indian Destinations -->
+                <div class="destination-card" data-destination="goa">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400" alt="Goa">
+                    <div class="destination-info">
+                        <h3>Goa, India</h3>
+                        <p>Sun, sand, and vibrant beaches</p>
+                        <button onclick="selectDestination('goa')">Plan Trip</button>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-destination="delhi">
+                    <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=400" alt="Delhi">
+                    <div class="destination-info">
+                        <h3>Delhi, India</h3>
+                        <p>Historical capital with rich heritage</p>
+                        <button onclick="selectDestination('delhi')">Plan Trip</button>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-destination="mumbai">
+                    <img src="mumbai city.jpeg" alt="Mumbai">
+                    <div class="destination-info">
+                        <h3>Mumbai, India</h3>
+                        <p>Bollywood and financial hub</p>
+                        <button onclick="selectDestination('mumbai')">Plan Trip</button>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-destination="jaipur">
+                    <img src="jaipur pink city.jpeg" alt="Jaipur">
+                    <div class="destination-info">
+                        <h3>Jaipur, India</h3>
+                        <p>Royal palaces and majestic forts</p>
+                        <button onclick="selectDestination('jaipur')">Plan Trip</button>
+                    </div>
+                </div>
+                
+                <div class="destination-card" data-destination="kerala">
+                    <img src="kerala city.jpeg" alt="Kerala">
+                    <div class="destination-info">
+                        <h3>Kerala, India</h3>
+                        <p>Backwaters and lush greenery</p>
+                        <button onclick="selectDestination('kerala')">Plan Trip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Planner Section -->
+    <section id="itinerary" class="itinerary-planner">
+        <div class="container">
+            <h2>Create Your Perfect Itinerary</h2>
+            <div class="planner-form">
+                <form id="itineraryForm">
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination" required>
+                            <option value="">Select Destination</option>
+                            <option value="paris">Paris, France</option>
+                            <option value="tokyo">Tokyo, Japan</option>
+                            <option value="bali">Bali, Indonesia</option>
+                            <option value="newyork">New York, USA</option>
+                            <option value="goa">Goa, India</option>
+                            <option value="delhi">Delhi, India</option>
+                            <option value="mumbai">Mumbai, India</option>
+                            <option value="jaipur">Jaipur, India</option>
+                            <option value="kerala">Kerala, India</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Budget Range</label>
+                        <select id="budget" required>
+                            <option value="">Select Budget</option>
+                            <option value="budget">Budget (₹4,000-₹8,000/day)</option>
+                            <option value="mid">Mid-range (₹8,000-₹25,000/day)</option>
+                            <option value="luxury">Luxury (₹25,000+/day)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="travelers">Number of Travelers</label>
+                        <input type="number" id="travelers" min="1" max="10" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Interests (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="interests" value="culture"> Culture & History</label>
+                            <label><input type="checkbox" name="interests" value="food"> Food & Dining</label>
+                            <label><input type="checkbox" name="interests" value="adventure"> Adventure & Sports</label>
+                            <label><input type="checkbox" name="interests" value="relaxation"> Relaxation</label>
+                            <label><input type="checkbox" name="interests" value="shopping"> Shopping</label>
+                            <label><input type="checkbox" name="interests" value="nightlife"> Nightlife</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Generate Itinerary</button>
+                </form>
+            </div>
+            
+            <div id="itineraryResult" class="itinerary-result" style="display: none;">
+                <h3>Your Personalized Itinerary</h3>
+                <div id="itineraryContent"></div>
+                <button onclick="downloadItinerary()" class="download-btn">
+                    <i class="fas fa-download"></i> Download 
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose GLOBE VISTA</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Personalized Plans</h3>
+                    <p>Get itineraries tailored to your preferences and budget</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Time Optimized</h3>
+                    <p>Make the most of your trip with efficient scheduling</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Budget Friendly</h3>
+                    <p>Find options that fit your budget without compromising experience</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Local Insights</h3>
+                    <p>Discover hidden gems and local favorites</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>🌍About GLOBE VISTA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Globe Vista is your smart itinerary companion—helping you plan trips, explore destinations, and create unforgettable journeys with ease. From hidden gems to popular hotspots, we make travel simple, personalized, and inspiring.</p>
+                <p>At Globe Vista, we believe that every journey should be as unique as the traveler. Our mission is to simplify trip planning by providing you with personalized itineraries, curated experiences, and expert travel insights—all in one place.</p>
+                <p>Whether you’re dreaming of a quick weekend escape, a family vacation, or an adventurous world tour, Globe Vista helps you plan smarter, travel smoother, and experience more.</p>
+                <p>✨ What We Offer:</p>
+                <p>Smart Itinerary Planner – Organize your travel day by day.</p>
+                <p>Curated Destinations – Explore the world’s most beautiful places with insider tips.</p>
+                <p>Time & Budget Friendly – Save time, avoid stress, and make the most of your budget.</p>
+                <p>Inspiration Hub – Discover hidden gems, trending spots, and unique travel stories.</p>
+                <p>Globe Vista is more than just an itinerary website—it’s your trusted travel companion, helping you turn your wanderlust into reality.</p>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Happy Travelers</p>
+                    </div>
+                    <div class="stat">
+                        <h3>200+</h3>
+                        <p>Destinations</p>
+                    </div>
+                    <div class="stat">
+                        <h3>1000+</h3>
+                        <p>Custom Itineraries</p>
+                </div>
+        </div>
+    </section>
+
+     <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>What Our Travelers Say</h2>
+<div class="testimonials-grid-container">
+    <button class="testimonial-arrow prev" id="testimonialPrev">&#10094;</button>
+    <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- Group 1 -->
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Globe Vista made planning my trip to Bali so easy! The itinerary was perfect and saved me so much time."</p>
+            <div class="reviewer">
+                <h4>Sarah Johnson</h4>
+                <span>New York, USA</span>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Amazing service! The personalized recommendations were spot on. Highly recommend!"</p>
+            <div class="reviewer">
+                <h4>Raj Patel</h4>
+                <span>Mumbai, India</span>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"From start to finish, everything was seamless. Loved the hidden gems they suggested."</p>
+            <div class="reviewer">
+                <h4>Emily Chen</h4>
+                <span>Toronto, Canada</span>
+            </div>
+        </div>
+        <!-- Group 2 -->
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Best travel planner ever! Budget-friendly and stress-free."</p>
+            <div class="reviewer">
+                <h4>Ahmed Hassan</h4>
+                <span>Dubai, UAE</span>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Globe Vista turned my dream vacation into reality. Thank you!"</p>
+            <div class="reviewer">
+                <h4>Maria Garcia</h4>
+                <span>Madrid, Spain</span>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Incredible attention to detail. The itineraries are top-notch."</p>
+            <div class="reviewer">
+                <h4>David Kim</h4>
+                <span>Seoul, South Korea</span>
+            </div>
+        </div>
+        <!-- Group 3 -->
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Saved me hours of research. Worth every penny!"</p>
+            <div class="reviewer">
+                <h4>Lisa Thompson</h4>
+                <span>London, UK</span>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"The local insights were invaluable. Felt like a local everywhere I went."</p>
+            <div class="reviewer">
+                <h4>Carlos Rodriguez</h4>
+                <span>Buenos Aires, Argentina</span>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="rating">★★★★★</div>
+            <p>"Fantastic experience! Will definitely use again for my next trip."</p>
+            <div class="reviewer">
+                <h4>Priya Sharma</h4>
+                <span>Delhi, India</span>
+            </div>
+        </div>
+    </div>
+    <button class="testimonial-arrow next" id="testimonialNext">&#10095;</button>
+</div>
+        </div>
+    </section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="gallery-section">
+    <div class="container">
+        <h2>Explore Our Travel Gallery</h2>
+
+      
+
+        <!-- 1 -->
+                <div class="destination-gallery">
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="images/image (1).jpeg" alt="Goa Beach">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (2).jpeg" alt="Goa Sunset">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (3).jpeg" alt="Goa Culture">
+                        </div>
+                    </div>
+                </div>
+
+        <!-- 2 -->
+                <div class="destination-gallery">
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="images/image (4).jpeg" alt="Red Fort">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (5).jpeg" alt="Delhi Street">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (6).jpeg" alt="Delhi Monument">
+                        </div>
+                    </div>
+                </div>
+
+        <!-- 3 -->
+                <div class="destination-gallery">
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="images/image (7).jpeg" alt="Mumbai City">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (8).jpeg" alt="Mumbai Gateway">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (9).jpeg" alt="Mumbai Beach">
+                        </div>
+                    </div>
+                </div>
+
+        <!-- 4 -->
+                <div class="destination-gallery">
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="images/image (10).jpeg" alt="Jaipur Pink City">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (11).jpeg" alt="Jaipur Palace">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (12).jpeg" alt="Jaipur Fort">
+                        </div>
+                    </div>
+                </div>
+
+        <!-- 5 -->
+                <div class="destination-gallery">
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="images/image (13).jpeg" alt="Kerala Backwaters">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image (14).jpeg" alt="Kerala Hills">
+                        </div>
+                        <div class="photo-item">
+                            <img src="images/image(15).jpeg" alt="Kerala Culture">
+                        </div>
+                    </div>
+                </div>
+    </div>
+</section>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-envelope"></i> globevista@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9712481237 / +91 7096516501</p>
+                    <p><i class="fas fa-map-marker-alt"></i> GlobeVista Pvt. Ltd.
+Level 5, Tower A, Phoenix Business Park,
+Andheri East, Mumbai – 400059, India</p>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GLOBE VISTA</h3>
+                    <h4>Explore Beyond Horizons</h4>
+                                        <p>Globe Vista is your smart itinerary companion—helping you plan trips, explore destinations, and create unforgettable journeys with ease. From hidden gems to popular hotspots, we make travel simple, personalized, and inspiring.</p>
+
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#itinerary">Plan Trip</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GLOBE VISTA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script-updated.js"></script>
+    <!-- FREE AI Travel Chatbot -->
+    <link rel="stylesheet" href="chatbot.css">
+    <script src="chatbot-advanced.js"></script>
+</body>
+</html>

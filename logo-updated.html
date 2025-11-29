@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBE VISTA - Logo Updated</title>
+    <style>
+        :root {
+            /* Logo-based sizing system */
+            --logo-size: 60px; /* Base size for your LOGO.jpg */
+            --logo-small: 48px;
+            --logo-medium: 72px;
+            --logo-large: 96px;
+            
+            /* Spacing based on logo */
+            --space-xs: calc(var(--logo-size) * 0.25);
+            --space-sm: calc(var(--logo-size) * 0.5);
+            --space-md: var(--logo-size);
+            --space-lg: calc(var(--logo-size) * 1.5);
+            --space-xl: calc(var(--logo-size) * 2);
+            
+            /* Typography scaling */
+            --font-size-logo: calc(var(--logo-size) * 0.9);
+            --font-size-h1: calc(var(--logo-size) * 1.75);
+            --font-size-h2: calc(var(--logo-size) * 1.5);
+            --font-size-h3: calc(var(--logo-size) * 1.25);
+            --font-size-body: calc(var(--logo-size) * 0.8);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f8fafc;
+        }
+
+        /* Updated Navigation with Logo */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: var(--space-sm) 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: var(--logo-size);
+            width: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            color: #2563eb;
+            font-size: var(--font-size-logo);
+            font-weight: 700;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            color: #64748b;
+            font-size: calc(var(--logo-size) * 0.4);
+            display: block;
+        }
+
+        /* Responsive logo sizing */
+        @media (max-width: 768px) {
+            :root {
+                --logo-size: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --logo-size: 36px;
+            }
+        }
+
+        /* Utility classes for logo-based sizing */
+        .logo-small {
+            height: var(--logo-small);
+        }
+
+        .logo-medium {
+            height: var(--logo-medium);
+        }
+
+        .logo-large {
+            height: var(--logo-large);
+        }
+
+        /* Hero section with logo-based spacing */
+        .hero {
+            padding: calc(var(--logo-size) * 2.5) var(--space-md) var(--space-lg);
+            background: linear-gradient(135deg, #ea9b66 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: var(--font-size-h1);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-content p {
+            font-size: var(--font-size-body);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* Demo section */
+        .demo-section {
+            padding: var(--space-xl) var(--space-md);
+            background: white;
+            text-align: center;
+        }
+
+        .demo-section h2 {
+            font-size: var(--font-size-h2);
+            margin-bottom: var(--space-lg);
+            color: #1e293b;
+        }
+
+        .logo-demo {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            margin: var(--space-lg) 0;
+        }
+
+        .logo-demo img {
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-demo img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation with Logo -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-container">
+                    <img src="LOGO.jpg" alt="GLOBE VISTA Logo" class="logo">
+                </div>
+                <div class="logo-text">
+                    <h1>GLOBE VISTA</h1>
+                    <span>Explore the World</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#itinerary">Plan Trip</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+            <p>Create personalized itineraries for your dream destinations</p>
+            <button class="cta-button" onclick="scrollToSection('itinerary')">Start Planning</button>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section">
+        <h2>Logo-Based Responsive Sizing</h2>
+        <p>All elements are sized proportionally to your logo</p>
+        
+        <div class="logo-demo">
+            <img src="LOGO.jpg" alt="Small Logo" class="logo-small">
+            <img src="LOGO.jpg" alt="Medium Logo" class="logo-medium">
+            <img src="LOGO.jpg" alt="Large Logo" class="logo-large">
+        </div>
+        
+        <p>Resize your browser window to see responsive scaling in action!</p>
+    </section>
+</body>
+</html>
